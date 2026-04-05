@@ -1,0 +1,10 @@
+connection:
+  host: "127.0.0.1"
+  port: 7497
+  clientId: 1
+
+strategy:
+  symbols: ["AAPL", "TSLA", "GOOGL"]
+  stop_loss_pct: 0.02
+  take_profit_pct: 0.05
+  timeframe: "1 min"
