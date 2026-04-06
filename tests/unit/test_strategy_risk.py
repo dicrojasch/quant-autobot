@@ -2,6 +2,9 @@ import pytest
 from src.strategy import TradingStrategy
 
 def test_strategy_initialization():
+    """
+    Pruebas de límites de capital y riesgo inicial config
+    """
     strategy = TradingStrategy(
         symbols=["AAPL", "TSLA"],
         stop_loss_pct=0.02,
@@ -13,6 +16,5 @@ def test_strategy_initialization():
 
 def test_signal_generation_empty_data():
     strategy = TradingStrategy(["AAPL"], 0.02, 0.05)
-    # Testing signal generation with empty list
     signal = strategy.generate_signal("AAPL", [])
     assert signal is None
