@@ -1,5 +1,12 @@
+import os
+import sys
 import pytest
+
+# Add project root to sys.path so 'src' can be imported
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
+
 from ib_insync import Stock, MarketOrder
+from src.utils import load_config
 from src.connection import IBConnection
 
 def test_int_order_execution():
@@ -7,12 +14,18 @@ def test_int_order_execution():
     Integración: Generar una orden inicial.
     Verifica que podemos conectarnos, buscar precio y emitir una orden simulada (Paper Trading).
     """
-    # 1. Initialize connection
-    # Using a unique clientId for testing (e.g., 10)
-    conn = IBConnection(host='127.0.0.1', port=7497, client_id=10)
+    # 1. Initialize connection using config file settings
+    config = load_config()
+    
+    # We use config settings but with a unique clientId (e.g., 10) to avoid conflicts
+    conn = IBConnection(
+        host=config['connection']['host'], 
+        port=config['connection']['port'], 
+        client_id=10
+    )
     
     if not conn.connect():
-        pytest.skip("No se pudo conectar a IB Gateway. ¿Está corriendo en puerto 7497?")
+        pytest.skip(f"No se pudo conectar a {config['connection']['host']}:{config['connection']['port']}. ¿Está corriendo IB Gateway/TWS?")
 
     try:
         ib = conn.ib
