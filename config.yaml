@@ -1,6 +1,6 @@
 connection:
-  host: "127.0.0.1"
-  port: 7497
+  host: "172.18.176.1"
+  port: 4002
   clientId: 1
 
 strategy:

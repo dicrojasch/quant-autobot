@@ -1,4 +1,10 @@
+import os
+import sys
 import logging
+
+# Ensure the project root is in the system path for absolute imports
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
 from src.utils import load_config, setup_logging
 from src.connection import IBConnection
 from src.strategy import TradingStrategy
